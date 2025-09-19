@@ -1,0 +1,12 @@
+.navbar{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#fff;border-bottom:1px solid #E5E7EB}
+.brand{font-weight:800;color:#111827}
+.brand-link{display:flex;align-items:center;text-decoration:none;color:#111827}
+.brand-text{font-weight:800}
+.links{display:flex;gap:12px}
+.link{padding:8px 12px;border-radius:8px;text-decoration:none;color:#111827;border:1px solid transparent}
+.link:hover{background:#f9fafb}
+.link.active{border-color:#FF6B2C;background:#fff3ec}
+@media (min-width:768px){.links{gap:16px}}
+
+.welcome-bar{background:linear-gradient(135deg,#FF6B2C,#FF8C42);color:#fff;padding:10px 16px;text-align:left}
+

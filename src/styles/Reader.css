@@ -1,0 +1,473 @@
+/* Reader Component Styles */
+.reader {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #FFFFFF;
+}
+
+/* Reader Header */
+.reader-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  background: white;
+  border-bottom: 1px solid #E5E7EB;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+}
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: #F3F4F6;
+  color: #111827;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 500;
+  border: 1px solid #E5E7EB;
+  transition: all 0.3s ease;
+  font-size: 14px;
+}
+
+.back-btn:hover {
+  background: #E5E7EB;
+  border-color: #D1D5DB;
+}
+
+.chapter-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #111827;
+  margin: 0;
+  flex: 1;
+}
+
+.reader-tabs{display:flex;justify-content:flex-start;gap:8px;padding:8px 20px;border-bottom:1px solid #E5E7EB;background:#fff;width:100%;position:static;margin:0}
+.rtab{margin:0}
+.rtab{border:none;padding:8px 12px;border-radius:8px;background:#ffffff;color:#111827;cursor:pointer;border:1px solid #E5E7EB}
+.rtab.active{border-color:#FF6B2C;background:#fff3ec}
+.header-mic{margin-left:auto;border:none;background:#FF6B2C;color:#fff;border-radius:50%;width:36px;height:36px;cursor:pointer}
+.header-mic:disabled{opacity:.7;cursor:not-allowed}
+
+/* Reader Container */
+.reader-container {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Panels */
+.panel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: white;
+  transition: transform 0.3s ease;
+}
+
+.panel.active {
+  transform: translateX(0);
+}
+
+.panel.hidden {
+  transform: translateX(100%);
+}
+
+.ai-panel.hidden {
+  transform: translateX(-100%);
+}
+
+/* Panel Headers */
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: #F9FAFB;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.panel-header h2 { font-size: 16px; font-weight: 600; margin: 0; }
+
+.panel-switch {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #FF6B2C;
+  color: white;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.panel-switch:hover {
+  background: #E55A25;
+  transform: scale(1.1);
+}
+
+/* AI Conversation Panel */
+.chat-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.message {
+  display: flex;
+  flex-direction: column;
+  max-width: 85%;
+}
+
+.tutor-message {
+  align-self: flex-start;
+}
+
+.student-message {
+  align-self: flex-end;
+}
+
+.message-content {
+  padding: 12px 16px;
+  border-radius: 18px;
+  font-size: 15px;
+  line-height: 1.4;
+  word-wrap: break-word;
+}
+
+.tutor-message .message-content {
+  background: #FF6B2C;
+  color: white;
+  border-bottom-left-radius: 6px;
+}
+
+.student-message .message-content {
+  background: #2563EB;
+  color: white;
+  border-bottom-right-radius: 6px;
+}
+
+.message-time {
+  font-size: 11px;
+  color: #9CA3AF;
+  margin-top: 4px;
+  padding: 0 4px;
+}
+
+.tutor-message .message-time {
+  align-self: flex-start;
+}
+
+.student-message .message-time {
+  align-self: flex-end;
+}
+
+/* Chat Input */
+.chat-input { padding:12px;background:#F9FAFB;border-top:1px solid #E5E7EB;text-align:center }
+
+.voice-input-btn {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #FF6B2C;
+  color: white;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.voice-input-btn:hover:not(:disabled) {
+  background: #E55A25;
+  transform: scale(1.05);
+}
+
+.voice-input-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.voice-input-btn.recording {
+  background: #DC2626;
+  animation: pulse 1s infinite;
+}
+
+.recording-pulse {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  border: 2px solid #DC2626;
+  border-radius: 50%;
+  animation: pulse-ring 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.8);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+
+.input-hint {
+  font-size: 14px;
+  color: #6B7280;
+  text-align: center;
+}
+
+/* Textbook Panel */
+.textbook-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 20px;
+  line-height: 1.6;
+}
+
+.content-paragraph {
+  margin-bottom: 16px;
+  font-size: 16px;
+  color: #111827;
+  text-align: justify;
+}
+
+.content-paragraph:first-child {
+  font-size: 24px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 24px;
+  color: #FF6B2C;
+}
+
+/* Textbook Controls */
+.textbook-controls {
+  padding: 20px;
+  background: #F9FAFB;
+  border-top: 1px solid #E5E7EB;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.nav-btn {
+  background: #FF6B2C;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.nav-btn:hover {
+  background: #E55A25;
+}
+
+.reading-progress {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 6px;
+  background: #E5E7EB;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #FF6B2C;
+  transition: width 0.3s ease;
+}
+
+.progress-text {
+  font-size: 12px;
+  color: #6B7280;
+  text-align: center;
+}
+
+/* Panel Indicator */
+.panel-indicator { display:none }
+
+.indicator-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.indicator-dot.active {
+  background: #FF6B2C;
+}
+
+/* Tablet styles */
+@media (min-width: 768px) {
+  .reader-container {
+    display: flex;
+    flex-direction: row;
+  }
+  
+  .panel {
+    position: relative;
+    width: 50%;
+    transform: none !important;
+  }
+  
+  .panel.hidden {
+    display: none;
+  }
+  
+  .panel-indicator {
+    display: none;
+  }
+  
+  .panel-switch {
+    display: none;
+  }
+  
+  .chapter-title {
+    font-size: 20px;
+  }
+  
+  .ai-panel {
+    border-right: 1px solid #E5E7EB;
+  }
+}
+
+/* Show both panels side-by-side on laptop/desktop */
+@media (min-width: 1024px) {
+  .reader-container { display:flex; }
+  .panel { width:50%; position:relative; transform:none !important; }
+  .panel.hidden { display:block; }
+}
+
+/* Desktop styles */
+@media (min-width: 1024px) {
+  .reader-header {
+    padding: 20px 32px;
+  }
+  
+  .chapter-title {
+    font-size: 24px;
+  }
+  
+  .textbook-content {
+    padding: 32px 28px;
+  }
+  
+  .content-paragraph {
+    font-size: 17px;
+    margin-bottom: 18px;
+  }
+  
+  .messages {
+    padding: 24px;
+  }
+  
+  .chat-input {
+    padding: 24px;
+  }
+}
+
+/* Accessibility */
+.back-btn:focus,
+.panel-switch:focus,
+.voice-input-btn:focus,
+.nav-btn:focus,
+.indicator-dot:focus {
+  outline: 3px solid #2563EB;
+  outline-offset: 2px;
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .tutor-message .message-content {
+    border: 1px solid #E55A25;
+  }
+  
+  .student-message .message-content {
+    border: 1px solid #1D4ED8;
+  }
+  
+  .progress-bar {
+    border: 1px solid #111827;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    transition: none;
+  }
+  
+  .voice-input-btn.recording {
+    animation: none;
+  }
+  
+  .recording-pulse {
+    animation: none;
+  }
+}
+
+/* Scrollbar styling */
+.messages::-webkit-scrollbar,
+.textbook-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.messages::-webkit-scrollbar-track,
+.textbook-content::-webkit-scrollbar-track {
+  background: #F3F4F6;
+}
+
+.messages::-webkit-scrollbar-thumb,
+.textbook-content::-webkit-scrollbar-thumb {
+  background: #D1D5DB;
+  border-radius: 3px;
+}
+
+.messages::-webkit-scrollbar-thumb:hover,
+.textbook-content::-webkit-scrollbar-thumb:hover {
+  background: #9CA3AF;
+}
